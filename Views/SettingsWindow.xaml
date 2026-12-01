@@ -1,0 +1,273 @@
+<Window x:Class="NEXTimer.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="500"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False"
+        FlowDirection="RightToLeft"
+        FontFamily="Segoe UI"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Border CornerRadius="12"
+            Background="{DynamicResource PanelBrush}"
+            BorderBrush="{DynamicResource PanelBorderBrush}"
+            BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="42" ShadowDepth="0" Opacity="0.6" Color="#000000"
+                              RenderingBias="Performance" />
+        </Border.Effect>
+
+        <Grid Margin="24,20,24,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Background="Transparent" MouseLeftButtonDown="Header_MouseDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="الإعدادات" FontSize="19" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="NEX Timers — مظهر، ألوان، موقع وتنبيهات"
+                               FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <Button Grid.Column="1" Style="{StaticResource IconButton}" Click="Close_Click"
+                        VerticalAlignment="Top" ToolTip="إغلاق">
+                    <Path Data="{StaticResource IconClose}" Style="{StaticResource IconGlyph}"
+                          Width="14" Height="14" />
+                </Button>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" MaxHeight="620" VerticalScrollBarVisibility="Auto"
+                          Margin="0,10,-8,0" Padding="0,0,8,0" Focusable="False">
+                <StackPanel>
+
+                    <TextBlock Text="المظهر" Style="{StaticResource SectionHeader}" Margin="0,6,0,8" />
+                    <WrapPanel x:Name="StylePanel" />
+
+                    <TextBlock Text="لون التمييز" Style="{StaticResource SectionHeader}" />
+                    <WrapPanel x:Name="AccentPanel" Orientation="Horizontal" VerticalAlignment="Center" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,2">
+                        <TextBlock Text="رمز مخصص" FontSize="11.5" VerticalAlignment="Center"
+                                   Margin="0,0,8,0" Foreground="{DynamicResource TextMutedBrush}" />
+                        <TextBox x:Name="AccentHexBox" Style="{StaticResource ThemeTextBox}" Width="104"
+                                 FlowDirection="LeftToRight" TextAlignment="Center"
+                                 ToolTip="رمز اللون، مثال: #38BDF8" TextChanged="AccentHex_TextChanged" />
+                    </StackPanel>
+
+                    <TextBlock Text="سطوع اللوحات" Style="{StaticResource SectionHeader}" />
+                    <Grid Margin="0,0,0,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Slider x:Name="BrightnessSlider" Style="{StaticResource ThemeSlider}"
+                                Minimum="50" Maximum="100" Value="100" SmallChange="1" LargeChange="5"
+                                ValueChanged="Brightness_ValueChanged" Margin="0,0,12,0" />
+
+                        <TextBlock x:Name="BrightnessValue" Grid.Column="1" Text="١٠٠٪" FontSize="12"
+                                   MinWidth="44" TextAlignment="Center" VerticalAlignment="Center"
+                                   FontFamily="Segoe UI Semibold"
+                                   Foreground="{DynamicResource AccentTextBrush}" />
+                    </Grid>
+
+                    <TextBlock Text="الموقع" Style="{StaticResource SectionHeader}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Text="المدينة" FontSize="11.5"
+                                       Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,5" />
+                            <TextBox x:Name="CityBox" Style="{StaticResource ThemeTextBox}"
+                                     FlowDirection="LeftToRight" TextAlignment="Left" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="الدولة" FontSize="11.5"
+                                       Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,5" />
+                            <TextBox x:Name="CountryBox" Style="{StaticResource ThemeTextBox}"
+                                     FlowDirection="LeftToRight" TextAlignment="Left" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button x:Name="DetectButton" Style="{StaticResource GhostButton}"
+                                Content="تحديد الموقع تلقائيًا" Click="Detect_Click" />
+                        <TextBlock x:Name="DetectStatus" FontSize="11.5" VerticalAlignment="Center"
+                                   Margin="10,0,0,0" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+
+                    <TextBlock Text="طريقة الحساب" Style="{StaticResource SectionHeader}" />
+                    <WrapPanel x:Name="MethodPanel" />
+
+                    <TextBlock Text="وضع التنبيه" Style="{StaticResource SectionHeader}" />
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="ModeVisual" Style="{StaticResource ChipRadio}"
+                                     Content="تنبيه بصري" GroupName="Mode" Checked="Mode_Checked" Tag="Visual" />
+                        <RadioButton x:Name="ModeOff" Style="{StaticResource ChipRadio}" Content="إيقاف"
+                                     GroupName="Mode" Checked="Mode_Checked" Tag="Off" />
+                    </StackPanel>
+                    <WrapPanel Margin="0,0,0,2">
+                        <RadioButton x:Name="AlertCenter" Style="{StaticResource ChipRadio}"
+                                     Content="بطاقة في المنتصف" GroupName="AlertStyle" Tag="Center"
+                                     Checked="AlertStyle_Checked" />
+                        <RadioButton x:Name="AlertFull" Style="{StaticResource ChipRadio}"
+                                     Content="ملء الشاشة" GroupName="AlertStyle" Tag="FullScreen"
+                                     Checked="AlertStyle_Checked" />
+                    </WrapPanel>
+                    <TextBlock Text="تنبيه صامت تمامًا يبقى حتى يتم إغلاقه، ويظهر دائمًا في المقدمة."
+                               FontSize="11" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,2" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,2">
+                        <Button x:Name="TestAlertButton" Style="{StaticResource GhostButton}"
+                                Content="اختبار التنبيه" Click="TestAlert_Click"
+                                ToolTip="يعرض التنبيه الآن بالشكل المختار" />
+                        <TextBlock x:Name="TestAlertStatus" FontSize="11.5" VerticalAlignment="Center"
+                                   Margin="10,0,0,0" MaxWidth="290" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Text="يعرض التنبيه فورًا بدل انتظار وقت الصلاة." />
+                    </StackPanel>
+
+                    <TextBlock Text="موضع القائمة المنسدلة" Style="{StaticResource SectionHeader}" />
+                    <WrapPanel>
+                        <RadioButton x:Name="FlyoutLeft" Style="{StaticResource ChipRadio}"
+                                     Content="يسار الشاشة" GroupName="Flyout" Tag="Left"
+                                     Checked="Flyout_Checked" />
+                        <RadioButton x:Name="FlyoutRight" Style="{StaticResource ChipRadio}"
+                                     Content="يمين الشاشة" GroupName="Flyout" Tag="Right"
+                                     Checked="Flyout_Checked" />
+                        <RadioButton x:Name="FlyoutAuto" Style="{StaticResource ChipRadio}"
+                                     Content="تلقائي" GroupName="Flyout" Tag="Auto"
+                                     Checked="Flyout_Checked" ToolTip="مع شريط المهام" />
+                    </WrapPanel>
+                    <TextBlock Text="تلقائي يتيع موضع شريط المهام جانبياً، أو موضع الساعة في الشريط الأفقي."
+                               FontSize="11" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,2" />
+
+                    <TextBlock Text="موضع العدّاد التنازلي" Style="{StaticResource SectionHeader}" />
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="WidgetLeft" Style="{StaticResource ChipRadio}"
+                                     Content="يسار شريط المهام" GroupName="WidgetPos" Tag="Left"
+                                     Checked="WidgetAnchor_Checked" />
+                        <RadioButton x:Name="WidgetRight" Style="{StaticResource ChipRadio}"
+                                     Content="يمين شريط المهام" GroupName="WidgetPos" Tag="Right"
+                                     Checked="WidgetAnchor_Checked" />
+                    </StackPanel>
+                    <TextBlock Text="يبقى العدّاد بجوار الساعة مع مسافة كافية لأيقونات النظام."
+                               FontSize="11" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,2" />
+
+                    <TextBlock Text="إزاحة أفقية للعدّاد" Style="{StaticResource SectionHeader}" />
+                    <Grid Margin="0,0,0,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Slider x:Name="OffsetSlider" Style="{StaticResource ThemeSlider}"
+                                Minimum="-200" Maximum="200" Value="0" SmallChange="1" LargeChange="10"
+                                ValueChanged="Offset_ValueChanged" Margin="0,0,12,0" />
+
+                        <TextBlock x:Name="OffsetValue" Grid.Column="1" Text="٠ بكسل" FontSize="12"
+                                   MinWidth="76" TextAlignment="Center" VerticalAlignment="Center"
+                                   FontFamily="Segoe UI Semibold"
+                                   Foreground="{DynamicResource AccentTextBrush}" />
+                    </Grid>
+                    <TextBlock Text="اسحب لتزيح العدّاد بعيدًا عن أيقونات النظام: القيم السالبة تُزيحه يسارًا والموجبة يمينًا، ويُطبَّق التغيير فورًا."
+                               FontSize="11" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,2" />
+
+                    <TextBlock Text="التشغيل" Style="{StaticResource SectionHeader}" />
+                    <CheckBox x:Name="StartupCheck" Style="{StaticResource ThemeCheckBox}"
+                              Content="تشغيل NEX Timers مع بدء ويندوز" Margin="0,2,0,9" />
+                    <CheckBox x:Name="WidgetCheck" Style="{StaticResource ThemeCheckBox}"
+                              Content="إظهار العدّاد التنازلي بجوار ساعة شريط المهام" />
+
+                    <TextBlock Text="عن التطبيق" Style="{StaticResource SectionHeader}" />
+                    <Border CornerRadius="10" Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                            Padding="14,12">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="NEX Timers" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock x:Name="VersionText" Grid.Column="1" Text="الإصدار ١.٠.٠"
+                                           FontSize="11.5" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextMutedBrush}" />
+                            </Grid>
+
+                            <TextBlock Text="أوقات الصلاة في شريط المهام — تنبيهات بصرية صامتة."
+                                       FontSize="11.5" TextWrapping="Wrap" Margin="0,4,0,0"
+                                       Foreground="{DynamicResource TextMutedBrush}" />
+
+                            <Border Style="{StaticResource Divider}" Margin="0,10,0,10" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="المطور" FontSize="11.5"
+                                           Foreground="{DynamicResource TextMutedBrush}" />
+                                <TextBlock Grid.Column="1" Text="NEXNASR" FontSize="12.5"
+                                           FontFamily="Segoe UI Semibold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </Grid>
+
+                            <Grid Margin="0,9,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="المستودع" FontSize="11.5"
+                                           Foreground="{DynamicResource TextMutedBrush}" />
+                                <TextBlock Grid.Column="1" FlowDirection="LeftToRight">
+                                    <Hyperlink NavigateUri="https://github.com/Nexnasr/NEXTIMER"
+                                               RequestNavigate="Github_RequestNavigate"
+                                               Foreground="{DynamicResource AccentTextBrush}"
+                                               ToolTip="فتح المستودع في المتصفح">github.com/Nexnasr/NEXTIMER</Hyperlink>
+                                </TextBlock>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,18,0,0">
+                <Button Style="{StaticResource AccentButton}" Content="حفظ" MinWidth="104"
+                        Click="Save_Click" />
+                <Button Style="{StaticResource GhostButton}" Content="إلغاء" MinWidth="88"
+                        Margin="8,0,0,0" Click="Close_Click" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

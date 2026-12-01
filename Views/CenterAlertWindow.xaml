@@ -1,0 +1,80 @@
+<Window x:Class="NEXTimer.Views.CenterAlertWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="430"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        FlowDirection="RightToLeft"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <!-- High-contrast card floating in the middle of the primary monitor -->
+    <Border CornerRadius="18"
+            Background="{DynamicResource AlertCardBrush}"
+            BorderBrush="{DynamicResource AlertBorderBrush}"
+            BorderThickness="1.5">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="46" ShadowDepth="12" Direction="270" Opacity="0.65"
+                              Color="#000000" RenderingBias="Performance" />
+        </Border.Effect>
+
+        <Grid>
+            <Border CornerRadius="18,18,0,0" Height="6" VerticalAlignment="Top"
+                    Background="{DynamicResource AlertBandBrush}" />
+
+            <StackPanel Margin="28,26,28,24">
+
+                <Border Width="74" Height="74" CornerRadius="37" HorizontalAlignment="Center"
+                        Background="{DynamicResource AccentTintBrush}"
+                        BorderBrush="{DynamicResource AlertBorderBrush}" BorderThickness="1.5">
+                    <Path Data="{StaticResource IconMoon}" Style="{StaticResource FilledIconGlyph}"
+                          Width="34" Height="34" />
+                </Border>
+
+                <TextBlock Text="حان الآن وقت الصلاة" FontSize="13" HorizontalAlignment="Center"
+                           Margin="0,16,0,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+
+                <TextBlock x:Name="PrayerNameText" Text="الفجر" FontSize="48" FontWeight="SemiBold"
+                           HorizontalAlignment="Center" Margin="0,0,0,0"
+                           Foreground="{DynamicResource AccentTextBrush}"
+                           Effect="{DynamicResource AlertGlowEffect}" />
+
+                <TextBlock x:Name="PrayerTimeText" Text="٥:٣٥ ص" FontSize="21"
+                           FontFamily="Segoe UI Semibold" HorizontalAlignment="Center" Margin="0,4,0,0"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+
+                <TextBlock x:Name="DateText" Text="" FontSize="12" HorizontalAlignment="Center"
+                           Margin="0,6,0,0" Foreground="{DynamicResource TextMutedBrush}" />
+
+                <Border CornerRadius="12" Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                        Padding="20,10" Margin="0,18,0,0" HorizontalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="مضى على بداية الصلاة" FontSize="11.5" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                        <Border Width="12" Height="1" />
+                        <TextBlock x:Name="ElapsedText" Text="٠٠:٠٠" FontSize="17"
+                                   FontFamily="Segoe UI Semibold" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource AccentTextBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Button Style="{StaticResource AccentButton}" Content="إغلاق التنبيه" Height="44"
+                        FontSize="13.5" Margin="0,20,0,0" Click="Dismiss_Click" />
+
+                <TextBlock Text="اضغط Esc أو Enter للإغلاق" FontSize="11" HorizontalAlignment="Center"
+                           Margin="0,12,0,0" Foreground="{DynamicResource TextMutedBrush}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
